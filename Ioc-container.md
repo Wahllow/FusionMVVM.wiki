@@ -29,6 +29,13 @@ If you need to store the current instance of an object, you can register it as a
 
 When resolved, the same instance will be returned.
 
+### Register as lazy singleton
+The lazy singleton will not create the object until the first time `Resolve` is called:
+
+    Ioc.Current.RegisterAsSingleton<IDatabaseService>(() => new SqlDatabaseService());
+
+When resolved, the same instance will be returned.
+
 ### Resolve
 A registered service can be resolved by calling:
 
