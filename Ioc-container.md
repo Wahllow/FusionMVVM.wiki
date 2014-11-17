@@ -18,6 +18,7 @@ The idea of the Ioc container is, that you can write classes and interfaces like
 You can register the `IDatabaseService` and `SqlDatabaseService` as a pair:
 
     Ioc.Current.RegisterType<IDatabaseService, SqlDatabaseService>();
+    Ioc.Current.RegisterType(typeof(IDatabaseService), typeof(DatabaseService));
 
 In this case, every call to `Resolve<IDatabaseService>()` will create and return a different `SqlDatabaseService`.
 
@@ -27,3 +28,8 @@ If you need to store the current instance of an object, you can register it as a
     Ioc.Current.RegisterAsSingleton<IDatabaseService>(new SqlDatabaseService());
 
 When resolved, the same instance will be returned.
+
+### Resolve
+A registered service can be resolved by calling:
+
+    var foo = Ioc.Current.Resolve<IFoo>();
