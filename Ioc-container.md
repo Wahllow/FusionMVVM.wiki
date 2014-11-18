@@ -39,4 +39,21 @@ When resolved, the same instance will be returned.
 ### Resolve
 A registered service can be resolved by calling:
 
-    var foo = Ioc.Current.Resolve<IFoo>();
+    var databaseService = Ioc.Current.Resolve<IDatabaseService>();
+
+### Unregister
+You can always unregister services, when they are no longer relevant.
+
+    Ioc.Current.Unregister<IDatabaseService>();
+
+When a service has been unregistered, it will no longer be available.
+
+### Named dependencies
+If you need to register multiple services with the same interface, you can give them a name.
+
+    Ioc.Current.RegisterType<IDatabaseService, SqlDatabaseService>("MSSQL");
+    Ioc.Current.RegisterType<IDatabaseService, MySqlDatabaseService>("MySQL");
+
+To resolve the named service just call:
+
+    var service = Ioc.Current.Resolve<IDatabaseService>("MSSQL");
