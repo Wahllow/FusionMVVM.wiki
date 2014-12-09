@@ -1,0 +1,3 @@
+The WindowLocator service, is used to show and close windows.
+
+More information comming soon...
