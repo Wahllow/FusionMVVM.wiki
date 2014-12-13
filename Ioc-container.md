@@ -45,6 +45,7 @@ A registered service can be resolved by calling:
 You can always unregister services, when they are no longer relevant.
 
     Ioc.Current.Unregister<IDatabaseService>();
+    Ioc.Current.Unregister(typeof(IDatabaseService));
 
 When a service has been unregistered, it will no longer be available.
 
