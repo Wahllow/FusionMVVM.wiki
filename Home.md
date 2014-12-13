@@ -1,14 +1,14 @@
 FusionMVVM is a small and easy-to-use toolkit for WPF.
 
 ## Features
+- ViewModelBase
+- ModelBase
 - Ioc container
 - WindowLocator
-- BaseViewModel
-- BaseModel
+- RelayCommand
 
 ## Planned features
 - ViewModelLocator
 - Messenger
-- RelayCommand
 - Generic RelayCommand
 - EventToCommand
