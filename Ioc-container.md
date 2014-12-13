@@ -1,4 +1,3 @@
-## Registration and Resolution
 The idea of the Ioc container is, that you can write classes and interfaces like:
 
     public interface IDatabaseService
