@@ -11,7 +11,7 @@ This will register `FooView` and `FooViewModel` as a pair.
 
 Calling `RegisterAll` will cause all ViewModels with a window as it's View in the entry assembly, to auto register.
 
-If you have multiple projects in your solution, eg. a shared library with ViewModels. Is is possible to search all referenced assemblies by setting the `includeReferencedAssemblies` parameter to `true`.
+If you have multiple projects in your solution, eg. a shared library with ViewModels. It is possible to search all referenced assemblies by setting the `includeReferencedAssemblies` parameter to `true`.
 
     RegisterAll(true);
 
