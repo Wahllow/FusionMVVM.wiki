@@ -3,7 +3,7 @@ A command whose sole purpose is to relay its functionality to other objects by i
 ### Simple command
 Define a basic command, that always can be executed like this:
 
-    public RelayCommand SaveCommand { get; private set; }
+```public RelayCommand SaveCommand { get; private set; }
 
     public FooViewModel()
     {
