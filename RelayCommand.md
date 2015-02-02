@@ -1,3 +1,5 @@
+![Status](https://img.shields.io/badge/status-near_complete-yellow.svg?style=flat)
+
 A command whose sole purpose is to relay its functionality to other objects by invoking delegates.
 
 ### Simple command
