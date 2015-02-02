@@ -1,3 +1,5 @@
+![Status](https://img.shields.io/badge/status-near_complete-yellow.svg?style=flat)
+
 The WindowLocator service provides a loosely coupled way, to show and close windows using the ViewModel as its 'Controller'.
 
 ### Register windows
