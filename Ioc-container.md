@@ -1,3 +1,5 @@
+![Status](https://img.shields.io/badge/status-near_complete-yellow.svg?style=flat)
+
 The idea of the Ioc container is, that you can write classes and interfaces like:
 
 ```cs
