@@ -1,5 +1,17 @@
 FusionMVVM is a small and easy-to-use toolkit for WPF.
 
+## Page status
+
+Each page in the Wiki has a status. This indicates whether the page is up-to-date or needs more work.
+
+![Status](https://img.shields.io/badge/status-work_in_progress-red.svg?style=flat)
+![Status](https://img.shields.io/badge/status-near_complete-yellow.svg?style=flat)
+![Status](https://img.shields.io/badge/status-up_to_date-brightgreen.svg?style=flat)
+
+- If the page is newly created or missing documentation, it has a red status.
+- Yellow status means that the page needs minor changes before it's up-to-date.
+- And finally a green status indicated the page is up-to-date.
+
 ## Features
 - ViewModelBase
 - ModelBase
