@@ -1,17 +1,25 @@
-![Status](https://img.shields.io/badge/status-work_in_progress-red.svg?style=flat)
+![Status](https://img.shields.io/badge/status-near_complete-yellow.svg?style=flat)
 
-FusionMVVM supports autoloading of UserControls in Windows. This makes it easy to create subview, and control them from it's master view.
+FusionMVVM has a loosely coupled way to autoload UserControls in Windows. All you need to do, is to create a property with the DataContext of type `ViewModelBase` in your Window. And then add a ContentControl in the Window. To make it all work, both the property and ContentControl must have the same name. If not, the autoloading will not work.
 
-Property in `FooViewModel`:
+In the examples below, you can see a small setup and the final result.
+
+The Window's ViewModel:
 
 ```cs
-public BarViewModel BarViewModel { get; private set; }
+public BarViewModel BarDataContext { get; private set; }
 ```
 
-The `ControlControl` in `FooViewModel`:
+And in the XAML on the Window:
 
 ```xaml
-<ContentControl Name="BarViewModel"/>
+<ContentControl Name="BarDataContext"/>
 ```
 
-The property and ContentControl names _must_ be the same, otherwise the subview will not be autoloaded.
+Now create a UserControl called `BarView` and it's ViewModel `BarViewModel`. The final XAML, will look like the example below at runtime.
+
+```xaml
+<ContentControl Name="BarDataContext" DataContext="{Binding Path=BarDataContext}">
+    <view:BarView/>
+</ContentControl>
+```
