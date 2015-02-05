@@ -1,4 +1,4 @@
-![Status](https://img.shields.io/badge/status-near_complete-yellow.svg?style=flat)
+![Status](https://img.shields.io/badge/status-up_to_date-brightgreen.svg?style=flat)
 
 The WindowLocator service provides a loosely coupled way, to show and close windows using the ViewModel as its 'Controller'.
 
@@ -15,7 +15,7 @@ This will register `FooView` and `FooViewModel` as a pair.
 RegisterAll();
 ```
 
-Calling `RegisterAll` will cause all ViewModels with a window as it's View in the entry assembly, to auto register.
+Calling `RegisterAll` will cause all ViewModels with either a Window or UserControl as it's View, to auto register. By default `RegisterAll` will only look in the entry assembly.
 
 If you have multiple projects in your solution, eg. a shared library with ViewModels. It is possible to search all referenced assemblies by setting the `includeReferencedAssemblies` parameter to `true`.
 
@@ -44,3 +44,5 @@ CloseWindow(this);
 ```
 
 Call the `CloseWindow` method with the instance of the ViewModel, that you want to close. Again, `this` is the ViewModel 'Controller' (eg. `FooViewModel`).
+
+The `CloseWindow` method can also be called from an auto loaded UserControl. This will cause it's parent Window to close.
