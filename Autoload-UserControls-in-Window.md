@@ -1,6 +1,6 @@
 ![Status](https://img.shields.io/badge/status-near_complete-yellow.svg?style=flat)
 
-FusionMVVM has a loosely coupled way to autoload UserControls in Windows. All you need to do, is to create a property with the DataContext of type `ViewModelBase` in your Window. And then add a ContentControl in the Window. To make it all work, both the property and ContentControl must have the same name. If not, the autoloading will not work.
+FusionMVVM has a loosely coupled way to autoload UserControls in Windows. All you need to do, is to create a property with the DataContext of type `ViewModelBase` in your Window's ViewModel. And then add a ContentControl in the Window. To make it all work, both the property and ContentControl must have the same name. If not, the autoloading will not work.
 
 In the examples below, you can see a small setup and the final result.
 
