@@ -1,4 +1,4 @@
-FusionMVVM is a small and easy-to-use toolkit for WPF.
+FusionMVVM is a toolkit made for WPF, and provides some easy-to-use features for creating MVVM applications, with focus on dependency injection and loosely-coupled design.
 
 ## Page status
 
