@@ -20,7 +20,7 @@ Each page in the Wiki has a status. This indicates whether the page is up-to-dat
 - RelayCommand
 
 ## Planned features
-- ViewModelLocator
+- ~~ViewModelLocator~~
 - EventAggregator with WeakReferences
 - Generic RelayCommand
 - EventToCommand
