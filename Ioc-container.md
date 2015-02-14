@@ -21,8 +21,8 @@ public class SqlDatabaseService : IDatabaseService
 You can register the `IDatabaseService` and `SqlDatabaseService` as a pair:
 
 ```cs
-Ioc.Current.RegisterType<IDatabaseService, SqlDatabaseService>();
-Ioc.Current.RegisterType(typeof(IDatabaseService), typeof(DatabaseService));
+RegisterType<IDatabaseService, SqlDatabaseService>();
+RegisterType(typeof(IDatabaseService), typeof(DatabaseService));
 ```
 
 In this case, every call to `Resolve<IDatabaseService>()` will create and return a different `SqlDatabaseService`.
@@ -31,7 +31,7 @@ In this case, every call to `Resolve<IDatabaseService>()` will create and return
 If you need to store the current instance of an object, you can register it as a singleton.
 
 ```cs
-Ioc.Current.RegisterAsSingleton<IDatabaseService>(new SqlDatabaseService());
+RegisterAsSingleton<IDatabaseService>(new SqlDatabaseService());
 ```
 
 When resolved, the same instance will be returned.
@@ -40,7 +40,7 @@ When resolved, the same instance will be returned.
 The lazy singleton will not create the object until the first time `Resolve` is called:
 
 ```cs
-Ioc.Current.RegisterAsSingleton<IDatabaseService>(() => new SqlDatabaseService());
+RegisterAsSingleton<IDatabaseService>(() => new SqlDatabaseService());
 ```
 
 When resolved, the same instance will be returned.
@@ -56,8 +56,8 @@ var databaseService = Ioc.Current.Resolve<IDatabaseService>();
 You can always unregister services, when they are no longer relevant.
 
 ```cs
-Ioc.Current.Unregister<IDatabaseService>();
-Ioc.Current.Unregister(typeof(IDatabaseService));
+Unregister<IDatabaseService>();
+Unregister(typeof(IDatabaseService));
 ```
 
 When a service has been unregistered, it will no longer be available.
@@ -66,8 +66,8 @@ When a service has been unregistered, it will no longer be available.
 If you need to register multiple services with the same interface, you can give them a name.
 
 ```cs
-Ioc.Current.RegisterType<IDatabaseService, SqlDatabaseService>("MSSQL");
-Ioc.Current.RegisterType<IDatabaseService, MySqlDatabaseService>("MySQL");
+RegisterType<IDatabaseService, SqlDatabaseService>("MSSQL");
+RegisterType<IDatabaseService, MySqlDatabaseService>("MySQL");
 ```
 
 To resolve the named service just call:
