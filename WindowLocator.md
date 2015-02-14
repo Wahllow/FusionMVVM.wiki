@@ -2,6 +2,13 @@
 
 The WindowLocator service provides a loosely coupled way, to show and close windows using the ViewModel as its 'Controller'.
 
+### How to use
+By registering the WindowLocator service in the `Ioc` container, you can control windows from everywhere. This will create a singleton instance of `IWindowLocator` with your application assembly.
+
+```cs
+Ioc.Current.RegisterAsSingleton<IWindowLocator>(new WindowLocator(Assembly.GetEntryAssembly()));
+```
+
 ### Register windows
 ```cs
 Register<FooViewModel>();
@@ -15,9 +22,9 @@ This will register `FooView` and `FooViewModel` as a pair.
 RegisterAll();
 ```
 
-Calling `RegisterAll` will cause all ViewModels with either a Window or UserControl as it's View, to auto register. By default `RegisterAll` will only look in the entry assembly.
+Calling `RegisterAll` will cause all ViewModels with a View, that inherits from either a Window or UserControl, to auto register. By default `RegisterAll` will only look in the given assembly from the constructor.
 
-If you have multiple projects in your solution, eg. a shared library with ViewModels. It is possible to search all referenced assemblies by setting the `includeReferencedAssemblies` parameter to `true`.
+If you have multiple projects in your solution, maybe a shared library with ViewModels. It is possible to search all referenced assemblies by setting the `includeReferencedAssemblies` parameter to `true`.
 
 ```cs
 RegisterAll(true);
