@@ -14,6 +14,10 @@ Ioc.Current.RegisterAsSingleton<IWindowLocator>(new WindowLocator(Assembly.GetEn
 Register<FooViewModel>();
 Register(typeof(FooViewModel));
 ```
+```cs
+Register<FooViewModel, BarView>();
+Register(typeof(FooViewModel), typeof(BarView));
+```
 
 This will register `FooView` and `FooViewModel` as a pair.
 
