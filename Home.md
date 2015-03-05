@@ -24,3 +24,11 @@ Each page in the Wiki has a status. This indicates whether the page is up-to-dat
 - EventAggregator with WeakReferences
 - Generic RelayCommand
 - EventToCommand
+
+## Branch naming conventions
+Branch names should be prefixed with a group name. This could be a new feature `feature/new-stuff` or a bugfix `bug/issue-42`.
+
+**Group names**
+- `feature` Features I'm adding, expanding or refactoring.
+- `bug` Bug fixes.
+- `test` Throwaway branch created to experiment or test.
